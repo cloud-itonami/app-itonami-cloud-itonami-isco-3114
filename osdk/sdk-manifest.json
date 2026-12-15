@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-311-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco3114",
+  "ontologySha256": "2abae23047366ecf0dd2fece938b6f2686999263d541a41a680d19762c5aee40",
+  "ontologyMetadataSha256": "6e8c6bf6dc7b94bdba1fee9eaaae90b8206288704a5c0c54bec37bf63dc34aea",
+  "sdkTreeSha256": "6bd699222980637a71993f8f184a0302bdff8cfae2bf12da87e84225411f429f",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "59a0a781bddabf48f6f10c5e7e8b29e76dbbf8c92f96c8922b167f1b151622d1"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "016b6d263a094adcef697dbd9e78d94f8adae59d1e3018e99244e21d59bfa893"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "2db8f87673f9b2b0f121d0a9584d5cc299ff4828b88ddda2ebe1fa23e57765f0"
+    },
+    {
+      "path": "sdk/ontology/actions/completeSiteDocumentation.ts",
+      "sha256": "89709f07bd99281d6d84046ea7f4580301825392d8ba37673a337af48fafc511"
+    },
+    {
+      "path": "sdk/ontology/actions/escalateSafetyHazard.ts",
+      "sha256": "542a55b3eb94d7b01f31e3914c2d23a0e0be8a10021d41356fe0082439b71919"
+    },
+    {
+      "path": "sdk/ontology/actions/logInspectionResult.ts",
+      "sha256": "0b3ba0f1db6a61e5a5a71907edd4b14176a47dcd0f9a54fc781bc96eb68c968e"
+    },
+    {
+      "path": "sdk/ontology/actions/recordElectronicsMeasurement.ts",
+      "sha256": "23b9831c55ea67141a51c0b972708fbeeaf1c6912474555f105ddebcb4c2f787"
+    },
+    {
+      "path": "sdk/ontology/actions/registerElectronicsSystem.ts",
+      "sha256": "17be154a78ab58f1aac45bc0c9626464bdeca6a1e6e2a4dc2ff85a27f4f9fe8b"
+    },
+    {
+      "path": "sdk/ontology/actions/renderGovernorDecision.ts",
+      "sha256": "cbfe3a791a06780e9879d114500b845209a0a93c3ab658cc88a099d8dc8a83aa"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "053e8ed5622670478e4288ca4eae281bdb6a7fdf5f2e69a56e0562075cafbf21"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "8ed61f3d8bf0989631d2354b94edab238f66f7fd445b97da4ae67005f0394433"
+    },
+    {
+      "path": "sdk/ontology/objects/ElectronicsSystemRecord.ts",
+      "sha256": "cd9a1dd3e93dfb6457d2626d6d40d69871abc865ece0661ef1b2f0e969fb1798"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorDecision.ts",
+      "sha256": "d14028505bae90ccb7eff18b2fd8fe327b5504fbfac473bcd5d6c4a442004665"
+    },
+    {
+      "path": "sdk/ontology/objects/InspectionLedgerEntry.ts",
+      "sha256": "3276a9673295939635da57df94b8f8654f4666001f9a4130f5ffb8cc70ab6a2c"
+    },
+    {
+      "path": "sdk/ontology/objects/MeasurementRecord.ts",
+      "sha256": "0f174ff110dad66b6a54fffef3757cb73badc8c8ed6b4960e7e709f6e4bce360"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyLog.ts",
+      "sha256": "665dd19db6b4e9a2b3f060eb3b976e1eb8735d231af87efb793c04f4e16a33bc"
+    },
+    {
+      "path": "sdk/ontology/objects/SiteDocumentation.ts",
+      "sha256": "6612c9c0631e5e34887b9314ef50d9a30fb995caa008e764d51d1293105766e5"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
