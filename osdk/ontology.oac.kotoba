@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-3114
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.elexisco3114.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-3114")
+  (:iri-base "https://itonami.cloud/ns/elex-isco-3114#")
+
+  (class :elex-isco-3114/MeasurementRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:elex-isco-3114/DomainGovernedArtifact])
+    (:primary-key :elex-isco-3114/entityId)
+    (:required [:elex-isco-3114/entityId :elex-isco-3114/measuredValue :elex-isco-3114/unitOfMeasure :elex-isco-3114/capturedAt :elex-isco-3114/isCalibrated :elex-isco-3114/testStationId])
+    (:invariant "The actor may propose measurement, inspection, and documentation actions but never dispatches hardware directly.")
+    (:meaning "proposes-actions"))
+
+  (class :elex-isco-3114/InspectionLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:elex-isco-3114/DomainGovernedArtifact])
+    (:primary-key :elex-isco-3114/entityId)
+    (:required [:elex-isco-3114/entityId :elex-isco-3114/inspectionResult :elex-isco-3114/inspectedAt :elex-isco-3114/defectCount :elex-isco-3114/requiresFollowUp :elex-isco-3114/ledgerSequence])
+    (:invariant "All :high and :safety-critical actions require explicit governor approval before execution; the governor never dispatches hardware.")
+    (:meaning "gates-actions"))
+
+  (class :elex-isco-3114/SafetyLog
+    (:extends [:kotoba/Resource])
+    (:implements [:elex-isco-3114/DomainGovernedArtifact])
+    (:primary-key :elex-isco-3114/entityId)
+    (:required [:elex-isco-3114/entityId :elex-isco-3114/hazardType :elex-isco-3114/severityLevel :elex-isco-3114/loggedAt :elex-isco-3114/isResolved :elex-isco-3114/siteId])
+    (:invariant "All measurement records, inspection entries, and safety logs are immutable once written; corrections require new ledger entries.")
+    (:meaning "audit-ledger"))
+
+  (class :elex-isco-3114/ElectronicsSystemRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:elex-isco-3114/DomainGovernedArtifact])
+    (:primary-key :elex-isco-3114/entityId)
+    (:required [:elex-isco-3114/entityId :elex-isco-3114/systemName :elex-isco-3114/commissionedAt :elex-isco-3114/operationalStatus :elex-isco-3114/maintenanceIntervalDays :elex-isco-3114/isFieldDeployed])
+    (:invariant "Measurement proposals must include a physics.edn probe result; exit code 2 blocks the proposal from reaching the governor.")
+    (:meaning "physics-probe"))
+
+  (class :elex-isco-3114/SiteDocumentation
+    (:extends [:kotoba/Resource])
+    (:implements [:elex-isco-3114/DomainGovernedArtifact])
+    (:primary-key :elex-isco-3114/entityId)
+    (:required [:elex-isco-3114/entityId :elex-isco-3114/siteName :elex-isco-3114/documentedAt :elex-isco-3114/photoCount :elex-isco-3114/isComplete :elex-isco-3114/documentationFormat])
+    (:invariant "Every proposed action must carry a verified robot identity token; unauthenticated proposals are rejected at the store layer.")
+    (:meaning "actor-authentication"))
+
+  (class :elex-isco-3114/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:elex-isco-3114/DomainGovernedArtifact])
+    (:primary-key :elex-isco-3114/entityId)
+    (:required [:elex-isco-3114/entityId :elex-isco-3114/decisionOutcome :elex-isco-3114/decidedAt :elex-isco-3114/governorRationale :elex-isco-3114/isSafetyCritical :elex-isco-3114/decisionLatencyMs])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable record of a decision made by the Electronics Engineering Governor to approve, reject, or escalate a proposed action."))
+
+  (relation :elex-isco-3114/systemMeasurementRecords
+    (:from :elex-isco-3114/ElectronicsSystemRecord)
+    (:to :elex-isco-3114/MeasurementRecord)
+    (:foreign-key :elex-isco-3114/entityId))
+
+  (relation :elex-isco-3114/systemInspectionEntries
+    (:from :elex-isco-3114/ElectronicsSystemRecord)
+    (:to :elex-isco-3114/InspectionLedgerEntry)
+    (:foreign-key :elex-isco-3114/entityId))
+
+  (relation :elex-isco-3114/siteSafetyLogs
+    (:from :elex-isco-3114/SiteDocumentation)
+    (:to :elex-isco-3114/SafetyLog)
+    (:foreign-key :elex-isco-3114/entityId))
+
+  (relation :elex-isco-3114/governorDecisionsForInspections
+    (:from :elex-isco-3114/GovernorDecision)
+    (:to :elex-isco-3114/InspectionLedgerEntry)
+    (:foreign-key :elex-isco-3114/entityId))
+
+  (relation :elex-isco-3114/siteDocumentationRecords
+    (:from :elex-isco-3114/ElectronicsSystemRecord)
+    (:to :elex-isco-3114/SiteDocumentation)
+    (:foreign-key :elex-isco-3114/entityId))
+
+  (action :elex-isco-3114/record-electronics-measurement
+    (:target :elex-isco-3114/MeasurementRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new measurement record from robot-captured electronics test data."))
+
+  (action :elex-isco-3114/log-inspection-result
+    (:target :elex-isco-3114/InspectionLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a new entry to the inspection audit ledger with pass/fail determination."))
+
+  (action :elex-isco-3114/escalate-safety-hazard
+    (:target :elex-isco-3114/SafetyLog)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags a safety-critical hazard for immediate governor review and escalation."))
+
+  (action :elex-isco-3114/register-electronics-system
+    (:target :elex-isco-3114/ElectronicsSystemRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new electronics system into the central asset registry."))
+
+  (action :elex-isco-3114/render-governor-decision
+    (:target :elex-isco-3114/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records the Electronics Engineering Governor's approval, rejection, or escalation of a proposed action."))
+
+  (action :elex-isco-3114/complete-site-documentation
+    (:target :elex-isco-3114/SiteDocumentation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks site documentation as complete after all required fields and photos are captured."))
+
+)
