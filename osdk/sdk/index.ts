@@ -1,23 +1,16 @@
-export {
-  completeSiteDocumentation,
-  escalateSafetyHazard,
-  logInspectionResult,
-  recordElectronicsMeasurement,
-  registerElectronicsSystem,
-  renderGovernorDecision,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  ElectronicsSystemRecord,
-  GovernorDecision,
-  InspectionLedgerEntry,
-  MeasurementRecord,
-  SafetyLog,
-  SiteDocumentation,
+  RepositoryAnchor,
+  Isco3114ConceptNode,
+  Isco3114CrosswalkEdge,
+  Isco3114Receipt,
+  Isco3114SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
